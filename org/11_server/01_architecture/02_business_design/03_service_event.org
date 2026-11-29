@@ -5,7 +5,7 @@ Service 除了对外提供调用接口外, 还需要感知运行环境中的外�
 从事件来源来看, Service 需要感知的事件主要分为两类:
 
 1. Server Event: 由 Server 运行时产生的事件
-2. Service Event: 由 其他Service 声明周期变化产生的事件
+2. Service Event: 由 其他Service 生命周期变化产生的事件
 
 -----
 * Server 事件

@@ -1,0 +1,33 @@
+#+title: Server
+
+Server 是对Socket(WebSocket) 服务端能力的进一步封装, 用于表示一个网络服务器.
+
+Server 负责监听网络连接、接收客户端连接请求, 并创建对应的 ServerSession. 它屏蔽底层传输协议的差异, 为上层提供统一的服务接口
+-----
+
+* Server 抽象
+  Server 采用接口与具体协议实现分离的设计
+
+  #+begin_src mermaid :file result.png
+    classDiagram
+        IServer <|-- TcpServer
+        IServer <|-- WsServer
+  #+end_src
+
+  各类职责如下:
+  - IServer: 服务器的统一抽象, 定义服务器的基本行为和操作接口
+  - TcpServer: 基于TCP 协议的服务器实现
+  - WsServer: 基于WebSocket 协议的服务器实现
+
+
+  通过这种设计, 上层业务无需关系底层传输协议, 只需通过IServer 接口管理服务器的生命周期和连接.
+-----
+* Server 设计
+  Server 的设计要重点考虑以下几个方面:
+  1. Server 生命周期管理
+     Server 是对Socket Acceptor 的进一步封装, 负责管理连接状态及Accept异步操作.
+     同时Server 还负责管理所有自身创建的ServerSession.
+     因此, Server 的关闭需要同时满足以下条件:
+     1) Socket Acceptor 已关闭
+     2) Accept 异步操作已完成, 其对应的回调也已得到处理
+     3) 所有ServerSession 均已关闭
