@@ -3,7 +3,6 @@
 
 * 目录说明
   #+begin_example
-    |-- demo                       // libqykernel使用示例
     |-- include                    // 对外提供的 API 头文件
     |   `-- qykernel               //
     |-- scripts                    //
@@ -11,7 +10,6 @@
     |   |-- crash_report.sh        // 临终遗言的解析
     |   `-- version.sh             // 生成项目的 git 信息，放到库中
     |-- src                        //
-    |   |-- config                 // 配置文件管理
     |   |-- log                    // 封装log
     |   |-- net                    // 封装net
     |   |-- proto                  //
@@ -20,7 +18,6 @@
     |   |-- rpc                    // 封装 RPC
     |   |-- tools                  // libqykernel 使用的工具
     |   |-- CMakeLists.txt         //
-    |   |-- database.cc            //
     |   |-- kernel.cc              //
     |   `-- rpc.cc                 //
     |-- tests                      // 测试用例
