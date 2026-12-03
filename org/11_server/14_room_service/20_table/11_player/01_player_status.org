@@ -1,49 +1,70 @@
 #+title: 玩家状态
 
-#+begin_src C++
-  // 用户游戏状态
-  enum UserGameStatus {
-    kNotInTable = 0;   // 未在桌子上(空闲)
-    kSit        = 1;   // 坐下
-    kStandUp    = 2;   // 站立(旁观)
-    kReady      = 3;   // 准备状态
-    kPlaying    = 4;   // 游戏中
-  }
-#+end_src
+* 状态定义
+  #+begin_src C++
+    // 用户游戏状态
+    enum UserGameStatus {
+      kFree       = 0,   // 空闲
+      kSit        = 1,   // 坐下
+      kStandUp    = 2,   // 站立(旁观)
+      kReady      = 3,   // 准备状态
+      kPlaying    = 4,   // 游戏中
+      kLeft       = 5,   // 玩家已离开
+    }
+  #+end_src
 
+  - kFree 空闲状态
+    玩家创建后的默认状态, 等待加入桌子
+  - kSit 坐下状态
+    玩家坐在了桌子的椅子上
+  - kStandUp 站立状态/旁观状态
+    玩家站在桌子旁边
+  - kReady 准备状态
+  - kPlaying 游戏状态
+  - kLeft 离开状态
+    玩家的终态, 表示玩家已经离开了桌子, 玩家等待清理和销毁
 
-#+begin_src mermaid :file result.png
-  flowchart TD
-      空闲 -->|Enter| 站立
-      空闲 -->|Sit| 坐下
+  -----
 
-      站立 -->|Sit| 坐下
-      坐下 -->|StandUp| 站立
+* 状态流转 (玩家动作)
+  =玩家动作= 引发的玩家状态切换
 
-      坐下 -->|Ready| 准备
-      准备 -->|CancelReady| 坐下
+  #+begin_src mermaid :file result.png
+    flowchart TD
+        kFree -->|Enter| kStandUp
+        kFree -->|Sit| kSit
 
-      准备 -->|游戏开始| 游戏中
+        kStandUp -->|Sit| kSit
+        kSit -->|StandUp| kStandUp
 
-      游戏中 -->|小局结束| 坐下
-      游戏中 -->|大局结束| 空闲
+        kSit -->|Ready| kReady
+        kReady -->|CancelReady| kSit
 
-      站立 -->|Leave| 空闲
-      坐下 -->|Leave| 空闲
-      准备 -->|Leave| 空闲
-#+end_src
+        kReady -->|游戏开始| kPlaying
 
+        kPlaying -->|小局结束| kSit
+
+        kStandUp -->|Leave| kLeft
+        kSit -->|Leave| kLeft
+        kReady -->|Leave| kLeft
+  #+end_src
 
 -----
 
+* 状态流转 (桌子状态)
+  桌子事件引发的玩家状态转换.
 
-#+attr_shortcode: info
-#+begin_hint
-玩家还有一个重要数据table_id. 描述了玩家在哪个桌子上.
-之前玩家动作判断中, 还判断了table_id.
+  #+begin_src mermaid :file result.png
+    flowchart TD
+        桌子小局结束 -->|百人房且玩家掉线| 玩家设置为kLeft
+        桌子大局结束 --> 玩家设置为kLeft
+  #+end_src
 
-新的逻辑中, 不再需要对table_id 进行判断.
-table_id 改为User 的const常量成员, 在User 的生命周期中不会进行变更.
-因为桌子销毁的时候, 会同时销毁桌子上的User.
+  - 桌子小局结束
+    如果是百人房, 且玩家掉线, 清理和销毁玩家
+  - 桌子大局结束
+    清理和销毁桌子上的所有玩家
 
-#+end_hint
+* 设计约束
+  1. 玩家对象的生命周期依附于所属桌子. 桌子销毁的时候, 桌子上的所有玩家也会被销毁
+  2. kLeft 是玩家的终态, 不允许再切换到其他业务状态
