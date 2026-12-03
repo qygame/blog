@@ -1,4 +1,5 @@
-#+title: 桌子流程
+#+title: 桌子游戏流程
+
 * 总流程
   #+begin_src mermaid :file result.png
     flowchart TD
@@ -23,30 +24,30 @@
 
 -----
 
-* 游戏开始
+* Table游戏开始
   #+begin_src mermaid :file result.png
     flowchart TD
-        游戏开始 --> 桌子状态检测 --> 开始录像 --> 设置用户状态 --> 门票扣除 --> 通知子游戏
+        游戏开始 --> 桌子状态校验 --> 开始录像 --> 设置玩家状态kPlaying --> 扣除门票 --> 通知子游戏
   #+end_src
 
   -----
 
-* 小局结束
+* Table小局结束
   #+begin_src mermaid :file result.png
     flowchart TD
-        小局结束 --> 桌子状态检测 --> 写入小局游戏记录 --> 写入录像 --> 通知ActorService --> if1{子游戏通知大局结束}
+        小局结束 --> 桌子状态校验 --> 写入小局游戏记录 --> 写入录像 --> 通知ActorService --> if1{子游戏通知大局结束}
         if1 -->|yes| 大局结束
         if1 -->|no| if2{大局结束局数检测}
         if2 -->|yes| 大局结束
-        if2 -->|no| --> 设置用户状态 --> 玩家离开检测 --> 玩家资格检测 --> if2{大局结束玩家检测}
+        if2 -->|no| --> 设置玩家状态kReady --> 玩家离开检测 --> 玩家资格检测 --> if2{大局结束玩家检测}
         if2 -->|yes| 大局结束
-        if2 -->|no| --> 通知client 开始准备
+        if2 -->|no| --> Try游戏开始
   #+end_src
 
 -----
 
-* 大局结束
+* Table大局结束
   #+begin_src mermaid :file result.png
     flowchart TD
-        大局结束 --> 写入大局游戏记录 --> 清空桌子所有定时器 --> 通知TableManager删除桌子
+        大局结束 --> 通知子游戏大局结束 --> 写入大局游戏记录 --> 清空桌子所有定时器 --> 通知TableManager删除桌子
   #+end_src

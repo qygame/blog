@@ -20,7 +20,7 @@
   - kStandUp 站立状态/旁观状态
     玩家站在桌子旁边
   - kReady 准备状态
-  - kPlaying 游戏状态
+  - kPlaying 游戏状态, 玩家正在进行某一小局
   - kLeft 离开状态
     玩家的终态, 表示玩家已经离开了桌子, 玩家等待清理和销毁
     这个状态的意义仅在于通知client 玩家要被销毁了
@@ -43,7 +43,7 @@
 
         kReady -->|游戏开始| kPlaying
 
-        kPlaying -->|小局结束| kSit
+        kPlaying -->|小局结束| kReady
 
         kStandUp -->|Leave| kLeft
         kSit -->|Leave| kLeft
