@@ -22,6 +22,8 @@
     桌子的终态, 表示整个游戏生命周期结束, 桌子等待RoomService 清理和销毁
 
 * 状态流转
+  =游戏流程= 引发的桌子状态切换
+
   #+begin_src mermaid :file result.png
     flowchart TD
         kFree -->|游戏开始| kInProgress
