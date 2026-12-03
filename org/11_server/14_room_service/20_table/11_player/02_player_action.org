@@ -21,16 +21,16 @@
 
 * UserGameStatus 约束
 
-  |             | kFree | kSit | kStandUp | kReady | kPlaying | kLeft |
-  |-------------+-------+------+----------+--------+----------+-------|
-  | Enter       | ✅    | ❌   | ❌       | ❌     | ❌       | ❌    |
-  | Sit         | ✅    | ❌   | ✅       | ❌     | ❌       | ❌    |
-  | StandUp     | ❌    | ✅   | ❌       | ❌     | ❌       | ❌    |
-  | Leave       | ❌    | ✅   | ✅       | ✅     | ❌       | ❌    |
-  | Ready       | ❌    | ✅   | ❌       | ❌     | ❌       | ❌    |
-  | CancelReady | ❌    | ❌   | ❌       | ✅     | ❌       | ❌    |
-  | Host        | ❌    | ❌   | ❌       | ❌     | ✅       | ❌    |
-  | CancelHost  | ❌    | ✅   | ✅       | ✅     | ✅       | ❌    |
+  |             | kFree | kSit | kStandUp | kReady | kPlaying |
+  |-------------+-------+------+----------+--------+----------|
+  | Enter       | ✅    | ❌   | ❌       | ❌     | ❌       |
+  | Sit         | ✅    | ❌   | ✅       | ❌     | ❌       |
+  | StandUp     | ❌    | ✅   | ❌       | ❌     | ❌       |
+  | Leave       | ❌    | ✅   | ✅       | ✅     | ❌       |
+  | Ready       | ❌    | ✅   | ❌       | ❌     | ❌       |
+  | CancelReady | ❌    | ❌   | ❌       | ✅     | ❌       |
+  | Host        | ❌    | ❌   | ❌       | ❌     | ✅       |
+  | CancelHost  | ❌    | ✅   | ✅       | ✅     | ✅       |
 
 
 

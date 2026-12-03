@@ -9,7 +9,6 @@
       kStandUp    = 2,   // 站立(旁观)
       kReady      = 3,   // 准备状态
       kPlaying    = 4,   // 游戏中
-      kLeft       = 5,   // 玩家已离开
     }
   #+end_src
 
@@ -21,9 +20,6 @@
     玩家站在桌子旁边
   - kReady 准备状态
   - kPlaying 游戏状态, 玩家正在进行某一小局
-  - kLeft 离开状态
-    玩家的终态, 表示玩家已经离开了桌子, 玩家等待清理和销毁
-    这个状态的意义仅在于通知client 玩家要被销毁了
 
   -----
 
@@ -45,9 +41,9 @@
 
         kPlaying -->|小局结束| kReady
 
-        kStandUp -->|Leave| kLeft
-        kSit -->|Leave| kLeft
-        kReady -->|Leave| kLeft
+        kStandUp -->|Leave| 销毁
+        kSit -->|Leave| 销毁
+        kReady -->|Leave| 销毁
   #+end_src
 
 -----
@@ -73,4 +69,3 @@
 
 * 设计约束
   1. 玩家对象的生命周期依附于所属桌子. 桌子销毁的时候, 桌子上的所有玩家也会被销毁
-  2. kLeft 是玩家的终态, 不允许再切换到其他业务状态
