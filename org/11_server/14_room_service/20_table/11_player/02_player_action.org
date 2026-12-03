@@ -30,7 +30,7 @@
   | Ready       | ❌    | ✅   | ❌       | ❌     | ❌       | ❌    |
   | CancelReady | ❌    | ❌   | ❌       | ✅     | ❌       | ❌    |
   | Host        | ❌    | ❌   | ❌       | ❌     | ✅       | ❌    |
-  | CancelHost  | ✅    | ✅   | ✅       | ✅     | ✅       | ❌    |
+  | CancelHost  | ❌    | ✅   | ✅       | ✅     | ✅       | ❌    |
 
 
 
