@@ -11,28 +11,28 @@
   | Enter       | ✅            | 允许旁观 ✅ | ✅            | ❌     |
   | Sit         | 有空闲椅子 ✅ | ❌          | 有空闲椅子 ✅ | ❌     |
   | StandUp     | ✅            | ❌          | ✅            | ❌     |
-  | Leave       | ✅            | ✅          | ✅            | ✅     |
+  | Leave       | ✅            | ✅          | ✅            | ❌     |
   | Ready       | ✅            | ❌          | ✅            | ❌     |
   | CancelReady | ✅            | ❌          | ✅            | ❌     |
   | Host        | ❌            | ✅          | ❌            | ❌     |
   | CancelHost  | ✅            | ✅          | ✅            | ❌     |
 
------
+  -----
 
 * UserGameStatus 约束
 
-    |             | kNotInTable | kSit | kStandUp | kReady | kPlaying |
-    |-------------+-------------+------+----------+--------+----------|
-    | Enter       | ✅          | ❌   | ❌       | ❌     | ❌       |
-    | Sit         | ✅          | ❌   | ✅       | ❌     | ❌       |
-    | StandUp     | ❌          | ✅   | ❌       | ❌     | ❌       |
-    | Leave       | ❌          | ✅   | ✅       | ✅     | ❌       |
-    | Ready       | ❌          | ✅   | ❌       | ❌     | ❌       |
-    | CancelReady | ❌          | ❌   | ❌       | ✅     | ❌       |
-    | Host        | ❌          | ❌   | ❌       | ❌     | ✅       |
-    | CancelHost  | ✅          | ✅   | ✅       | ✅     | ✅       |
+  |             | kFree | kSit | kStandUp | kReady | kPlaying | kLeft |
+  |-------------+-------+------+----------+--------+----------+-------|
+  | Enter       | ✅    | ❌   | ❌       | ❌     | ❌       | ❌    |
+  | Sit         | ✅    | ❌   | ✅       | ❌     | ❌       | ❌    |
+  | StandUp     | ❌    | ✅   | ❌       | ❌     | ❌       | ❌    |
+  | Leave       | ❌    | ✅   | ✅       | ✅     | ❌       | ❌    |
+  | Ready       | ❌    | ✅   | ❌       | ❌     | ❌       | ❌    |
+  | CancelReady | ❌    | ❌   | ❌       | ✅     | ❌       | ❌    |
+  | Host        | ❌    | ❌   | ❌       | ❌     | ✅       | ❌    |
+  | CancelHost  | ✅    | ✅   | ✅       | ✅     | ✅       | ❌    |
 
-    -----
+
 
 * Action Host/CancelHost
 
