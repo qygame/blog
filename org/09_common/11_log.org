@@ -20,7 +20,7 @@
 
   1. 事件描述格式: 操作 + failed
   2. 预期错误信息格式, 只允许下面两种:
-     1) 如果不存在事件描述: Something dismatch
+     1) 如果不存在事件描述: Something mismatch
      2) 如果存在事件描述: 事件描述 + unexpected Something
   3. 上下文字段格式: "expected={}, actual={}"
      如果expected 中是集合, 则使用 =[]= 包裹
