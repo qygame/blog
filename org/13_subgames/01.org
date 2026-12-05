@@ -12,22 +12,37 @@
         小局结束 --> Table通知大局结束 --> 大局结束
   #+end_src
 
+  指定地主方式这里采用抢地主模式:
+  - 某位玩家叫地主之后, 其他玩家依次获得抢地主机会
+  - 每位玩家只有一次抢地主机会
+  - 有过不叫地主操作的玩家, 不能参与抢地主
+  - 有过叫地主操作的玩家, 不能参与抢地主
+
+  #+begin_src mermaid :file result.png
+    flowchart TD
+        指定地主(叫地主) --> if1{有地主}
+        if1 -->|no| 发牌
+        if1 -->|yes| 抢地主 --> 出牌
+  #+end_src
+
 
 * 状态图
   #+begin_src C++
     enum GameStatus {
-      kFree = 0;             // 空闲，等待首局开始
-      kDeal = 1;             // 发牌
-      kAssignLandlord = 2;   // 指定地主
-      kPlay = 3;             // 出牌
-      kXjEnd = 4;            // 小局结束
-      kDjEnd = 5;            // 大局结束
+      kFree = 0;           // 空闲，等待首局开始
+      kGameStart = 1;      // 游戏开始
+      kDeal = 2;           // 发牌
+      kAssignLandlord = 3; // 指定地主
+      kPlay = 4;           // 出牌
+      kXjEnd = 5;          // 小局结束
+      kDjEnd = 6;          // 大局结束
     }
   #+end_src
 
   #+begin_src mermaid :file result.png
     flowchart TD
-        kFree -->|游戏开始| kDeal
+        kFree -->|游戏开始| kGameStart
+        kGameStart -->|发牌| kDeal
         kDeal -->|发牌结束| kAssignLandlord
         kAssignLandlord -->|指定地主失败| kDeal
         kAssignLandlord -->|指定地主成功| kPlay
