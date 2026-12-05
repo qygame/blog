@@ -22,13 +22,13 @@
 * 状态图
   #+begin_src C++
     enum GameStatus {
-      kFree = 0;           // 空闲，等待首局开始
-      kGameStart = 1;      // 游戏开始
-      kDeal = 2;           // 发牌
-      kAssignLandlord = 3; // 指定地主
-      kPlay = 4;           // 出牌
-      kXjEnd = 5;          // 小局结束
-      kDjEnd = 6;          // 大局结束
+      kFree = 0;                // 空闲，等待首局开始
+      kGameStart = 1;           // 游戏开始
+      kDeal = 2;                // 发牌
+      kAssignLandlord = 3;      // 指定地主
+      kPlay = 4;                // 出牌
+      kXjGameEnd = 5;           // 小局结束
+      kDjGameEnd = 6;           // 大局结束
     }
   #+end_src
 
