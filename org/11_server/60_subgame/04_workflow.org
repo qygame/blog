@@ -16,7 +16,7 @@
    2) 设计Room数据模型
 7. 设置与client 的消息协议
 8. 根据状态图设计 Snapshot (游戏快照)
-9. 再次调用cmake build 生成protobuf 对应的文件
+9. 再次调用cmake build 生成protobuf 处理文件
 10. 完成flow
 11. 完成flow_cmd
 12. 完成client_handler
