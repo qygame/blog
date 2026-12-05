@@ -18,13 +18,6 @@
   - 有过不叫地主操作的玩家, 不能参与抢地主
   - 有过叫地主操作的玩家, 不能参与抢地主
 
-  #+begin_src mermaid :file result.png
-    flowchart TD
-        指定地主(叫地主) --> if1{有地主}
-        if1 -->|no| 发牌
-        if1 -->|yes| 抢地主 --> 出牌
-  #+end_src
-
 
 * 状态图
   #+begin_src C++
@@ -48,6 +41,6 @@
         kAssignLandlord -->|指定地主成功| kPlay
         kPlay -->|游戏结束| kXjEnd
 
-        kXjEnd -->|游戏开始| kDeal
+        kXjEnd -->|游戏开始| kGameStart
         kXjEnd -->|大局结束| kDjEnd
   #+end_src
