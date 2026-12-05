@@ -1,32 +1,39 @@
 #+title: 五子棋
 
 * 流程图
-#+begin_src mermaid :file result.png
-  flowchart TD
-      游戏开始  --> 设置黑白身份 --> 落子 --> if1{游戏结束}
-      if1 -->|yes| 小局结束
-      if1 -->|no| 落子
+  #+begin_src mermaid :file result.png
+    flowchart TD
+        游戏开始  --> 设置黑白身份 --> 落子 --> if1{游戏结束}
+        if1 -->|yes| 小局结束
+        if1 -->|no| 落子
 
-      小局结束 --> Table通知游戏开始 --> 游戏开始
-      小局结束 --> Table通知大局结束 --> 大局结束
-#+end_src
+        小局结束 --> Table通知游戏开始 --> 游戏开始
+        小局结束 --> Table通知大局结束 --> 大局结束
+  #+end_src
+
+  - 游戏开始 GameStart
+  - 设置黑白身份 AssignRole
+  - 落子 PlaceStone
+  - 小局结束 XjGameEnd
+  - 大局结束 DjGameEnd
+
 
 * 状态图
-#+begin_src C++
-  enum GameStatus {
-    kFree       = 0; // 空闲，等待首局开始
-    kPreparing  = 1; // 游戏初始化
-    kInProgress = 2; // 游戏中
-    kXjEnd      = 3; // 小局结束
-    kDjEnd      = 4; // 大局结束
-  }
-#+end_src
+  #+begin_src C++
+    enum GameStatus {
+      kFree       = 0; // 空闲，等待首局开始
+      kPreparing  = 1; // 游戏初始化
+      kInProgress = 2; // 游戏中
+      kXjEnd      = 3; // 小局结束
+      kDjEnd      = 4; // 大局结束
+    }
+  #+end_src
 
-#+begin_src mermaid :file result.png
-  flowchart TD
-      kFree -->|游戏开始| kPreparing
-      kPreparing -->|初始化完成| kInProgress
-      kInProgress -->|小局结束| kXjEnd
-      kXjEnd -->|游戏开始| kPreparing
-      kXjEnd -->|大局结束| kDjEnd
-#+end_src
+  #+begin_src mermaid :file result.png
+    flowchart TD
+        kFree -->|游戏开始| kPreparing
+        kPreparing -->|初始化完成| kInProgress
+        kInProgress -->|小局结束| kXjEnd
+        kXjEnd -->|游戏开始| kPreparing
+        kXjEnd -->|大局结束| kDjEnd
+  #+end_src
