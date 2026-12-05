@@ -34,18 +34,9 @@
   #+end_hint
 
 * 演进方向
-  现阶状: 根据子游戏模型生成代码模板
-  下阶段: 1) 根据流程图生成flow 代码
-          2) 根据状态图生成GameStatus, 并约束flow 函数
+  现阶段:
+  1) 根据子游戏模型生成代码模板
+  2) 根据流程图&&状态图, 生成Flow 流程代码
 
-
-  方案:
-  #+begin_src mermaid :file result.png
-    flowchart TD
-        Mermaind -->|Parser| IR
-        IR --> AST --> Code
-  #+end_src
-
-  需要支持的MerMaind 规则比较少, 只需要支持Flowchart, 因此Parser 可以使用PEGTL.
-  使用PEGTL 定义Mermaind 的规则, 把Mermaind 生成到自定义IR.
-  再解析IR 为自定义AST, 最后通过AST 生成C++ 代码
+  下阶段:
+  1) 自动生成Snapshot 数据定义
