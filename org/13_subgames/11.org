@@ -11,13 +11,6 @@
         小局结束 --> Table通知大局结束 --> 大局结束
   #+end_src
 
-  - 游戏开始 GameStart
-  - 设置黑白身份 AssignRole
-  - 落子 PlaceStone
-  - 小局结束 XjGameEnd
-  - 大局结束 DjGameEnd
-
-
 * 状态图
   #+begin_src C++
     enum GameStatus {
