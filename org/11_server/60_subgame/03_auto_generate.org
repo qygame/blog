@@ -1,25 +1,39 @@
-#+title: 自动生成
+#+title: 子游戏模版
 
+* 自动生成
+  在src/subgame/CMakeLists.txt中添加子游戏目标, 会自动生成游戏模版
+  比如添加了11, 之后执行cmake configure, 会自动生成下面的模板文件
 
-在src/subgame/CMakeLists.txt中添加子游戏目标, 会自动生成游戏模版
-比如添加了11, 之后执行cmake configure, 会自动生成下面的模板文件
+  #+begin_example
+    |-- auto_generated           // 自动生成的文件, 每次编译都重新生成
+    |   |-- client_handler.h     // 子游戏桌子
+    |   |-- cmd_sender.h         //
+    |   |-- logger.h             //
+    |   `-- table_sink.h         //
+    |-- conf                     // 配置文件
+    |   |-- fk.toml              //
+    |   `-- gold.1.toml          //
+    |-- proto                    //
+    |   |-- constant.proto       // 与client 约定的常量定义
+    |   |-- msg.proto            // 与client 约定的消息协议
+    |   `-- sub_room_rule.proto  // 子游戏房间规则
+    |-- client_handler.cc        //
+    |-- constant.h               // server 自身使用的常量定义
+    |-- data.cc                  // 数据模型
+    |-- data.h                   //
+    |-- flow.cc                  // 流程模型
+    |-- flow.h                   //
+    |-- flow_cmd.cc              // 流程模型中Cmd消息协议发送函数
+    `-- table_sink.cc            //
+  #+end_example
 
-#+begin_example
-  |-- auto_generated           //
-  |   `-- table_sink.h         //
-  |-- proto                    //
-  |   |-- constant.proto       //
-  |   |-- msg.proto            //
-  |   `-- sub_room_rule.proto  //
-  |-- constant.h               //
-  |-- data.cc                  //
-  |-- data.h                   //
-  |-- flow.cc                  //
-  |-- flow.h                   //
-  |-- sub_handler.cc           //
-  `-- table_sink.cc            //
-#+end_example
+  #+attr_shortcode: info
+  #+begin_hint
+  auto_generated目录下的文件, 每次编译都会重新生成
+  其他文件, 则只在不存在的时候, 才会自动生成
+  #+end_hint
 
-
-auto_generated目录下的文件, 每次编译都会重新生成
-其他文件, 则只在不存在的时候, 才会自动生成
+* 演进方向
+  现阶状: 根据子游戏模型生成代码模板
+  下阶段: 1) 根据流程图生成flow 代码
+          2) 根据状态图生成GameStatus, 并约束flow 函数
