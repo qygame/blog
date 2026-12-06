@@ -2,7 +2,7 @@
 
 子游戏相关的代码生成有以下三个部分:
 
-1. Proto自动生成: 具体参考[[file:../03_message_protocol/03_auto_generate.org::*Client Message][Proto自动生成]]
+1. Proto自动生成: 具体参考[[file:../03_message_protocol/03_auto_generate.org::*自动生成][Proto自动生成]]
 2. 子游戏模板: 提供所有子游戏通用的基础代码模板, 统一子游戏的代码结构和实现规范
 3. FlowBase 自动生成: 根据流程节点定义(_node.cc) 自动生成FlowBase, 避免手动维护Flow 流程逻辑
 
