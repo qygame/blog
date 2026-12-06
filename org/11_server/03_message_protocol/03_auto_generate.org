@@ -35,7 +35,7 @@
   -----
 
 * Service API
-  根据调用方式, 分为Loacl API 和 Remote API, 具体参考[[file:~/qy/blog/org/11_server/01_architecture/02_business_design/04_service_call.org::*调用模型][Service调用模型]].
+  根据调用方式, 分为Loacl API 和 Remote API, 具体参考[[file:../01_architecture/02_business_design/04_service_call.org::*调用模型][Service调用模型]].
   自动生成目标:
   |                    |                                            |          |
   | 文件               | 作用                                       | 使用对象 |
