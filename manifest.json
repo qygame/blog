@@ -1,6 +1,6 @@
 {
-  "name": "QYGame",
-  "short_name": "QYGame",
+  "name": "QyGame",
+  "short_name": "QyGame",
   "start_url": "/blog/",
   "scope": "/blog/",
   "display": "standalone",
