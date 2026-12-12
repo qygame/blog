@@ -1,0 +1,128 @@
+#+OPTIONS: \n:t
+#+OPTIONS: ^:nil
+
+* 构建流程
+  qydocker与qygame协同工作, 构建docker images.
+  具体流程如下图:
+  #+begin_src plantuml :exports results :file repository/1.png
+    @startuml
+    /'
+    line direct:  -le|ri|up|do->
+    line style :  #line:color;line.[bold|dashed|dotted];text:color
+    '/
+
+    'left to right direction
+
+    'skinparam linetype polyline
+    'skinparam linetype ortho
+    skinparam nodesep 10
+
+    title docker image 构建流程
+
+    actor 开发 as dev
+
+    together{
+        frame qydocker{
+            card build_image_dev
+            card build[
+            build_publish
+            ----
+            build_image
+            ]
+            card c_ops[
+            docker_compose
+            ----
+            k8s
+            ]
+        }
+
+        frame qygame{
+            card svr_code[
+                svr_kernel
+                ----
+                svr_frame
+                ----
+                svr_subgames
+            ]
+            card svr_publish    
+        }
+
+        qygame -up[hidden]- qydocker
+    }
+
+    cloud dockerhub_image{
+        card qy_dev
+        card qy_server[
+            qy_gate
+            ----
+            qy_room
+            ----
+            qy_game
+            ----
+            "..."
+        ]
+    }
+
+    'layout
+    dev -ri[hidden]- qygame
+    dockerhub_image -le[hidden]- qygame
+
+
+    dev->build_image_dev #line:blue;text:blue : edit
+    build_image_dev->qy_dev #line:blue;text:blue : build
+
+    dev->svr_code  #line:red;text:red : edit
+    svr_code->svr_publish #line:red;text:red : push by build_publish
+    svr_publish->qy_server  #line:red;text:red : build by build_image
+
+
+    note top of c_ops : manager docker images
+    note top of build : use image qy_dev
+    @enduml
+
+  #+end_src
+
+  #+RESULTS:
+  [[file:repository/1.png]]
+
+* qydocker
+  管理docker image. 负责image构建与运行.
+  
+  托管在[[https://github.com/qydocker][qydocker organization]]
+  
+  | 仓库名                       | 作用                                           |
+  |------------------------------+------------------------------------------------|
+  | [[https://github.com/qydocker/build_image_dev][qydocker/build_image_dev]]     | 构建qygame base image                          |
+  |------------------------------+------------------------------------------------|
+  | [[https://github.com/qydocker/build_publish][qydocker/build_publish]]       | 编译qygame, 结果托管在[[https://github.com/qygame/svr-publish][qygame/svr-publish]]       |
+  |------------------------------+------------------------------------------------|
+  | qydocker/build_image         | 构建qygame images                              |
+  |------------------------------+------------------------------------------------|
+  | [[https://github.com/qydocker/docker-compose][qydocker/docker-compose]]      | 使用docker-compose管理qygame images            |
+  |------------------------------+------------------------------------------------|
+  | [[https://github.com/qydocker/k8s][qydocker/k8s]]                 | 使用k8s管理qygame images                       |
+  |------------------------------+------------------------------------------------|
+  | [[https://github.com/qydocker/mirror_google_image][qydocker/mirror_google_image]] | google docker镜像映射到dockerhub, 加快访问速度 |
+  |------------------------------+------------------------------------------------|
+
+* qygame
+  管理游戏源码, 主要有server端代码, client代码,  protocol协议, database.
+
+  托管在[[https://github.com/qygame][qygame organization]]
+   
+  | 仓库名              | 作用                        | 备注           |
+  |---------------------+-----------------------------+----------------|
+  | [[https://github.com/qygame/svr-kernel][qygame/svr-kernel]]   | 业务与基础库的适配层        |                |
+  |---------------------+-----------------------------+----------------|
+  | [[https://github.com/qygame/svr-frame][qygame/svr-frame]]    | 业务层                      | 依赖svr-kernel |
+  |---------------------+-----------------------------+----------------|
+  | qygame/svr-subgames | 子游戏                      | 依赖svr-frame  |
+  |---------------------+-----------------------------+----------------|
+  | [[https://github.com/qygame/protocol][qygame/protocol]]     | client与server消息协议      |                |
+  |---------------------+-----------------------------+----------------|
+  | [[https://github.com/qygame/client][qygame/client]]       | client                      |                |
+  |---------------------+-----------------------------+----------------|
+  | [[https://github.com/qygame/database][qygame/database]]     | 数据库                      |                |
+  |---------------------+-----------------------------+----------------|
+  | [[https://github.com/qygame/svr-publish][qygame/svr-publish]]  | 以branch形式存放svr编译结果 |                |
+  |---------------------+-----------------------------+----------------|
