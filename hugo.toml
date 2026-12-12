@@ -1,0 +1,21 @@
+baseURL = "{{BASE_URL}}"
+title = "QyGame"
+theme = "hugo-book"
+
+defaultContentLanguage = "zh"
+languageCode = "zh-cn"
+enableGitInfo = true
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.highlight]
+  codeFences = true
+  style = 'manni'
+
+[params]
+  BookBreadcrumbs = true
+  BookPageLinks = true
+
+  BookRepo = "{{BOOK_REPO}}"
+  BookLastChangeLink = '{{ .Site.Params.BookRepo }}/commit/{{ .GitInfo.Hash }}'
